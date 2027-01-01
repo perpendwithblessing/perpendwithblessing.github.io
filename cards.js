@@ -48,12 +48,12 @@ export async function prayersCard({theme,prayers,url,date,day,season}){
   let y=y0+(y1-y0-h)/2;for(const[l,b]of R){x.fillStyle='#14110f';x.font=`700 ${s}px ${SERIF}`;l.forEach(q=>{x.fillText(q,cx,y+s*.9);y+=s*lh});x.fillStyle=season.ink;x.font=`italic 700 ${s*.86}px ${SERIF}`;x.fillText(b,cx,y+s*.86);y+=s*1.85}
   x.fillStyle=season.ink;x.fillRect(cx-200,y1+4,400,4);x.fillStyle='#14110f';x.font=`800 36px ${SERIF}`;x.fillText('In Jesus’ name, Amen.',cx,1074);return c}
 // The Weekly Digest: his smiling portrait beside the week's question
-export async function digestCard({q,topic,url,week,colour:[BG,FG]}){
+export async function digestCard({q,topic,url,week,colour:[BG,FG],head='Weekly Digest',lead='On',small=topic.toLowerCase()}){
   const [c,x]=await base(),f=s=>`${s}px Title`;await document.fonts.load('40px Title');await document.fonts.load('600 40px Archivo');x.wordSpacing='7px';x.fillStyle=BG;x.fillRect(0,0,W,PH);
-  x.textAlign='left';x.fillStyle=FG;x.font=f(64);x.fillText('Weekly Digest',60,112);x.font='600 32px Archivo';x.textAlign='right';x.fillText(week,W-60,108);x.fillRect(60,142,W-120,5);
+  x.textAlign='left';x.fillStyle=FG;x.font=f(64);x.fillText(head,60,112);x.font='600 32px Archivo';x.textAlign='right';x.fillText(week,W-60,108);x.fillRect(60,142,W-120,5);
   const i=await load('portrait.webp'),h=770,w=h*i.width/i.height;x.drawImage(i,W-w+6,PH-h,w,h);
   const t=fit(x,q,f,1080,400,112,60,1.04);x.textAlign='left';x.font=f(t.s);t.L.forEach((l,k)=>x.fillText(l,60,190+t.s*.9+k*t.s*1.04));
-  x.font='600 34px Archivo';x.fillText('On',62,PH-330);const a=fit(x,topic.toLowerCase(),f,440,70,58,34,1);x.font=f(a.s);x.fillText(topic.toLowerCase(),60,PH-270);
+  x.font='600 34px Archivo';if(small){x.fillText(lead,62,PH-330);x.font=f(one(x,small,f,440,58));x.fillText(small,60,PH-270)}
   x.fillStyle=FG;x.beginPath();x.roundRect(60,PH-220,360,92,8);x.fill();x.fillStyle=BG;x.font=f(58);x.textAlign='center';x.fillText('Perpend',240,PH-154);x.fillStyle=FG;x.font='600 34px Archivo';x.textAlign='left';x.fillText('Think it through.',62,PH-72);
   x.wordSpacing='0px';await strip(x,url,{ink:FG==='#ffffff'?BG:'#121013'});return c}
 export async function wordCard({label,text,ref='',foot,url,date,day=new Date(),season}){
