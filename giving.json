@@ -1,0 +1,24 @@
+{
+  "HOW TO USE": "Type only between the quotation marks. To show a sponsor, fill the week they paid for. To show an account, fill bank, name and number. Anything left empty stays hidden.",
+
+  "sponsors": {
+    "2027-01-01": { "name": "", "words": "", "link": "" },
+    "2027-01-11": { "name": "", "words": "", "link": "" },
+    "2027-01-18": { "name": "", "words": "", "link": "" },
+    "2027-01-25": { "name": "", "words": "", "link": "" },
+    "2027-02-01": { "name": "", "words": "", "link": "" },
+    "2027-02-08": { "name": "", "words": "", "link": "" },
+    "2027-02-15": { "name": "", "words": "", "link": "" },
+    "2027-02-22": { "name": "", "words": "", "link": "" },
+    "2027-03-01": { "name": "", "words": "", "link": "" },
+    "2027-03-08": { "name": "", "words": "", "link": "" },
+    "2027-03-15": { "name": "", "words": "", "link": "" },
+    "2027-03-22": { "name": "", "words": "", "link": "" },
+    "2027-03-29": { "name": "", "words": "", "link": "" }
+  },
+
+  "accounts": [
+    { "title": "Naira account", "bank": "", "name": "", "number": "", "swift": "" },
+    { "title": "US dollar account", "bank": "", "name": "", "number": "", "swift": "" }
+  ]
+}
